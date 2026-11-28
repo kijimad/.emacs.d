@@ -2136,7 +2136,7 @@ How to send a bug report:
   (add-hook 'eshell-pre-command-hook 'eshell-save-some-history)
 
   ;; Truncate buffer for performance
-  (add-to-list 'eshell-output-filter-functions 'eshell-truncate-buffer)
+  (add-hook 'eshell-output-filter-functions #'eshell-truncate-buffer t)
 
   ;; Bind some useful keys for evil-mode
   ;; (define-key eshell-mode-map (kbd "M-r") 'helm-eshell-history)
