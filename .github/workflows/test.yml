@@ -35,7 +35,8 @@ jobs:
 
     - uses: actions/checkout@v7
 
-    - run: git clone https://github.com/cask/cask.git "$HOME/.cask"
+    # 手元と同じ v0.9.1 に固定する。2026-11-28 時点の master では依存の解決が Wrong type argument で落ちた
+    - run: git clone --depth 1 --branch v0.9.1 https://github.com/cask/cask.git "$HOME/.cask"
     - run: echo "$HOME/.cask/bin" >> $GITHUB_PATH
 
     - run: cask
