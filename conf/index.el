@@ -2437,8 +2437,6 @@ How to send a bug report:
   (exwm-workspace-switch-create 2)
   (start-process-shell-command "spotify" nil "spotify")
   (sleep-for 2)
-  (start-process-shell-command "antimicrox" nil "antimicrox")
-  (sleep-for 2)
   (switch-to-buffer "Spotify")
 
   (exwm-workspace-switch-create 0)
