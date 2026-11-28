@@ -23,7 +23,9 @@
 
 (setq org-startup-with-inline-images t)
 
-(setq org-todo-keywords '((type "TODO" "WIP" "WAIT" "|" "DONE" "CLOSE")))
+;; (!) でレーン移動の時刻を LOGBOOK に残す。ltimer が読む
+(setq org-todo-keywords '((type "TODO" "WIP(!)" "WAIT(!)" "|" "DONE(!)" "CLOSE(!)")))
+(setq org-log-into-drawer t)
 (setq org-todo-keyword-faces
       '(("TODO" . (:foreground "orange" :weight bold))
         ("WIP" . (:foreground "DeepSkyBlue" :weight bold))
