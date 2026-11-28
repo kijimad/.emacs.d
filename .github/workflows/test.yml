@@ -15,10 +15,10 @@ jobs:
         os:
           - ubuntu-latest
           - macos-latest
+        # ejc-sql など Emacs 30.2 以上を要求するパッケージがある。手元は 31.1
         emacs_version:
-          - 29.1
-          - 29.2
-          - 29.3
+          - 30.2
+          - 31.1
           # origami.elでエラーが出るのでとりあえず無視する
           # - snapshot
 
