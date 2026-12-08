@@ -732,6 +732,15 @@ How to send a bug report:
 
 (setq org-clock-mode-line-total 'all)
 
+(defun kd/pomodoro-todo-to-wip ()
+  "TODO の見出しでポモドーロを始めたら WIP に動かす。5分のミニタイマー(kd/minitask-timer)では動かさない"
+  (when (and (/= org-pomodoro-length 5)
+             (markerp org-clock-hd-marker) (marker-buffer org-clock-hd-marker))
+    (org-with-point-at org-clock-hd-marker
+      (when (equal (org-get-todo-state) "TODO")
+        (org-todo "WIP")))))
+(add-hook 'org-pomodoro-started-hook #'kd/pomodoro-todo-to-wip)
+
 (defvar kd/pomodoro-actual-total 0
   "Actual total seconds for current pomodoro/break, captured at start.")
 

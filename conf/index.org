@@ -1014,6 +1014,18 @@ org-pomodoro用の設定。
   (setq org-clock-mode-line-total 'all)
 #+end_src
 
+#+caption: TODO の見出しでポモドーロを始めたら WIP に動かす
+#+begin_src emacs-lisp
+  (defun kd/pomodoro-todo-to-wip ()
+    "TODO の見出しでポモドーロを始めたら WIP に動かす。5分のミニタイマー(kd/minitask-timer)では動かさない"
+    (when (and (/= org-pomodoro-length 5)
+               (markerp org-clock-hd-marker) (marker-buffer org-clock-hd-marker))
+      (org-with-point-at org-clock-hd-marker
+        (when (equal (org-get-todo-state) "TODO")
+          (org-todo "WIP")))))
+  (add-hook 'org-pomodoro-started-hook #'kd/pomodoro-todo-to-wip)
+#+end_src
+
 #+caption: pomodoro/break開始時に実際のtotalを保存する (minitask-timer対応)
 #+begin_src emacs-lisp
   (defvar kd/pomodoro-actual-total 0
