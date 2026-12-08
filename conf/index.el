@@ -576,8 +576,8 @@ How to send a bug report:
        (my-roam-file "~/roam")
        (my-agenda-files nil))
 
-  (if (file-exists-p my-todo-file)
-      (setq my-agenda-files (push my-todo-file my-agenda-files)))
+  (if (file-directory-p my-org-directory)
+      (setq my-agenda-files (push my-org-directory my-agenda-files)))
   (if (file-exists-p my-roam-file)
       (setq my-agenda-files (push my-roam-file my-agenda-files)))
   (setq org-agenda-files my-agenda-files)
