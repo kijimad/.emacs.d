@@ -26,12 +26,18 @@
 ;; (!) でレーン移動の時刻を LOGBOOK に残す。ltimer が読む
 (setq org-todo-keywords '((type "TODO" "WIP(!)" "WAIT(!)" "|" "DONE(!)" "CLOSE(!)")))
 (setq org-log-into-drawer t)
+;; 色は modus-operandi のパレットから取る
+(require 'modus-themes)
+(defun kd/todo-face (bg)
+  (list :foreground (modus-themes-get-color-value 'fg-main nil 'modus-operandi)
+        :background (modus-themes-get-color-value bg nil 'modus-operandi)
+        :weight 'bold))
 (setq org-todo-keyword-faces
-      '(("TODO" . (:foreground "orange" :weight bold))
-        ("WIP" . (:foreground "DeepSkyBlue" :weight bold))
-        ("WAIT" . (:foreground "yellow" :weight bold))
-        ("DONE" . (:foreground "green" :weight bold))
-        ("CLOSE" . (:foreground "DarkOrchid" :weight bold))))
+      `(("TODO" . ,(kd/todo-face 'bg-red-intense))
+        ("WIP" . ,(kd/todo-face 'bg-blue-intense))
+        ("WAIT" . ,(kd/todo-face 'bg-yellow-intense))
+        ("DONE" . ,(kd/todo-face 'bg-green-intense))
+        ("CLOSE" . ,(kd/todo-face 'bg-inactive))))
 
 (setq org-src-fontify-natively t)
 (setq org-fontify-quote-and-verse-blocks t)
