@@ -439,6 +439,8 @@ How to send a bug report:
 
 (setq org-journal-hide-entries-p nil)
 
+(setq org-journal-carryover-items "TODO=\"TODO\"|TODO=\"WIP\"|TODO=\"WAIT\"")
+
 (defun kd/new-buffer-p ()
   (not (file-exists-p (buffer-file-name))))
 

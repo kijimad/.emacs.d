@@ -605,6 +605,11 @@ org-journalは日付ごとのファイルを生成したり、時刻を挿入で
   (setq org-journal-hide-entries-p nil)
 #+end_src
 
+#+caption: 未完了のタスクを翌日に引き継ぐ
+#+begin_src emacs-lisp
+  (setq org-journal-carryover-items "TODO=\"TODO\"|TODO=\"WIP\"|TODO=\"WAIT\"")
+#+end_src
+
 #+caption: テンプレートファイルを設定する
 #+begin_src emacs-lisp
   (defun kd/new-buffer-p ()
