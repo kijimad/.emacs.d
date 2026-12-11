@@ -571,18 +571,18 @@ How to send a bug report:
 
 (setq org-log-done t)
 
-(let* ((my-org-directory (concat "~/Private/junk/diary/org-journal/"))
-       (my-todo-file (concat my-org-directory "todo.org"))
-       (my-roam-file "~/roam")
-       (my-agenda-files nil))
+(let* ((journal-dir "~/Private/junk/diary/org-journal/")
+       (journal-todo-file (concat journal-dir "todo.org"))
+       (roam-dir "~/roam")
+       (agenda-files nil))
 
-  (if (file-directory-p my-org-directory)
-      (setq my-agenda-files (push my-org-directory my-agenda-files)))
-  (if (file-exists-p my-roam-file)
-      (setq my-agenda-files (push my-roam-file my-agenda-files)))
-  (setq org-agenda-files my-agenda-files)
-  (setq org-directory my-org-directory)
-  (setq org-default-notes-file my-todo-file))
+  (when (file-directory-p journal-dir)
+    (push journal-dir agenda-files))
+  (when (file-exists-p roam-dir)
+    (push roam-dir agenda-files))
+  (setq org-agenda-files agenda-files)
+  (setq org-directory journal-dir)
+  (setq org-default-notes-file journal-todo-file))
 
 (setq org-agenda-start-with-log-mode t)
 
