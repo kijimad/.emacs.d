@@ -419,6 +419,8 @@ How to send a bug report:
 (setq org-modern-star nil)
 ;; たたみ時の記号を元の設定(org-ellipsis)を使う
 (setq org-modern-hide-stars nil)
+;; TODO キーワードのラベルは org-todo-keyword-faces の色を使う
+(setq org-modern-todo-faces org-todo-keyword-faces)
 
 (add-hook 'org-mode-hook #'org-modern-mode)
 (add-hook 'org-agenda-finalize-hook #'org-modern-agenda)
