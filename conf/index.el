@@ -586,6 +586,7 @@ How to send a bug report:
        (roam-dir "~/roam")
        (agenda-files nil))
 
+  ;; 仕事のタスクは journal で管理しているので、日ごとのファイルを全部入れる
   (when (file-directory-p journal-dir)
     (push journal-dir agenda-files))
   (when (file-exists-p roam-dir)
